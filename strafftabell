@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Svensk strafftabell – översikt</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; background:#f7f7fb; color:#111; }
+    h1, h2 { color:#1f2937; }
+    p { max-width: 900px; }
+    table { border-collapse: collapse; width: 100%; max-width: 1200px; background:white; box-shadow: 0 10px 25px rgba(0,0,0,.08); }
+    th, td { border: 1px solid #e5e7eb; padding: 0.75rem; vertical-align: top; }
+    th { background:#f1f5f9; text-align:left; }
+    tr:nth-child(even) td { background:#fafafa; }
+    .tag { display:inline-block; padding:.15rem .5rem; border-radius:999px; background:#e0e7ff; font-size:.75rem; }
+    footer { margin-top:3rem; font-size:.85rem; color:#374151; }
+  </style>
+  <style>
+    body.dark { background:#0f172a; color:#e5e7eb; }
+    body.dark table { background:#020617; }
+    body.dark th { background:#020617; }
+    body.dark td { background:#020617; border-color:#1e293b; }
+    .controls { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+    .controls button { padding:.4rem .7rem; border:none; border-radius:999px; cursor:pointer; background:#e5e7eb; }
+    body.dark .controls button { background:#1e293b; color:#e5e7eb; }
+  </style>
+</head>
+<body>
+  <h1>Svensk strafftabell – översikt</h1>
+  <p>
+    Detta är en <strong>förenklad och pedagogisk översikt</strong> över vanliga brott och straff i Sverige.
+    Den är <strong>inte fullständig</strong> och ersätter inte lagtext (t.ex. Brottsbalken).
+    Straff beror alltid på omständigheter, tidigare brottslighet och domstolens bedömning.
+  </p>
+
+  <h2>Vanliga brott och straff</h2>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Sök brott, straff eller lagrum…" style="padding:.5rem;width:250px;" />
+  <button onclick="filterCategory('alla')">Alla</button>
+  <button onclick="filterCategory('Våldsbrott')">Våldsbrott</button>
+  <button onclick="filterCategory('Sexualbrott')">Sexualbrott</button>
+  <button onclick="filterCategory('Narkotikabrott')">Narkotikabrott</button>
+  <button onclick="filterCategory('Trafikbrott')">Trafikbrott</button>
+  <button onclick="filterCategory('Ekonomiskt brott')">Ekonomiska brott</button>
+  <button onclick="toggleDark()">🌙/☀️</button>
+</div>
+
+<table id="crimeTable">
+  <thead>
+    <tr>
+      <th>Brott</th>
+      <th>Kategori</th>
+      <th>Lagrum (exempel)</th>
+      <th>Straffskala</th>
+      <th>Kommentar</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr><td>Snatteri</td><td>Egendomsbrott</td><td>BrB 8 kap.</td><td>Böter eller fängelse upp till 6 månader</td><td>Mindre stöld</td></tr>
+<tr><td>Stöld</td><td>Egendomsbrott</td><td>BrB 8 kap.</td><td>Fängelse upp till 2 år</td><td>Kan bli grov</td></tr>
+<tr><td>Rån</td><td>Våldsbrott</td><td>BrB 8 kap.</td><td>Fängelse 1–6 år</td><td>Hot eller våld</td></tr>
+<tr><td>Misshandel</td><td>Våldsbrott</td><td>BrB 3 kap.</td><td>Fängelse upp till 2 år</td><td>Normalgrad</td></tr>
+<tr><td>Grov misshandel</td><td>Våldsbrott</td><td>BrB 3 kap.</td><td>Fängelse 1,5–6 år</td><td>Allvarlig skada</td></tr>
+<tr><td>Våldtäkt</td><td>Sexualbrott</td><td>BrB 6 kap.</td><td>Fängelse 2–6 år</td><td>Samtyckeslag</td></tr>
+<tr><td>Sexuellt ofredande</td><td>Sexualbrott</td><td>BrB 6 kap.</td><td>Böter eller fängelse upp till 2 år</td><td>Oönskat beteende</td></tr>
+<tr><td>Narkotikabrott (ringa)</td><td>Narkotikabrott</td><td>Narkotikastrafflagen</td><td>Böter eller fängelse upp till 6 månader</td><td>Eget bruk</td></tr>
+<tr><td>Narkotikasmuggling</td><td>Narkotikabrott</td><td>Smugglingslagen</td><td>Fängelse upp till 7 år</td><td>Införsel</td></tr>
+<tr><td>Rattfylleri</td><td>Trafikbrott</td><td>Trafikbrottslagen</td><td>Böter eller fängelse upp till 6 månader</td><td>Alkoholpåverkan</td></tr>
+<tr><td>Olovlig körning</td><td>Trafikbrott</td><td>Trafikbrottslagen</td><td>Böter eller fängelse</td><td>Saknar körkort</td></tr>
+<tr><td>Bedrägeri</td><td>Ekonomiskt brott</td><td>BrB 9 kap.</td><td>Fängelse upp till 2 år</td><td>Vilseledande</td></tr>
+<tr><td>Skattebrott</td><td>Ekonomiskt brott</td><td>Skattebrottslagen</td><td>Fängelse upp till 6 år</td><td>Felaktiga uppgifter</td></tr>
+<tr><td>Dataintrång</td><td>IT-brott</td><td>BrB 4 kap.</td><td>Böter eller fängelse upp till 2 år</td><td>Olovlig åtkomst</td></tr>
+<tr><td>Vapenbrott</td><td>Allmänfarligt brott</td><td>Vapenlagen</td><td>Fängelse upp till 5 år</td><td>Olovligt vapen</td></tr>
+<tr><td>Mord</td><td>Våldsbrott</td><td>BrB 3 kap.</td><td>Fängelse 10–18 år eller livstid</td><td>Allvarligast</td></tr>
+</tbody>
+</table>
+
+<script>
+  const searchInput = document.getElementById('search');
+  const table = document.getElementById('crimeTable');
+  searchInput.addEventListener('keyup', () => {
+    const filter = searchInput.value.toLowerCase();
+    const rows = table.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(filter) ? '' : 'none';
+    });
+  });
+
+  function filterCategory(cat) {
+    const rows = document.querySelectorAll('#crimeTable tbody tr');
+    rows.forEach(row => {
+      const category = row.children[1].innerText;
+      row.style.display = (cat === 'alla' || category === cat) ? '' : 'none';
+    });
+  }
+
+  function toggleDark() {
+    document.body.classList.toggle('dark');
+  }
+</script>
+
+  <footer>
+    <p>
+      <span class="tag">Viktigt</span>
+      Denna sida är endast för information och studier.
+      För exakt och aktuell rättslig information – se lagtext och domstolspraxis.
+    </p>
+  </footer>
+</body>
+</html>
